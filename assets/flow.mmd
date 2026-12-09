@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph PRE["BEFORE ANY CODE"]
+        direction LR
+        A(["Vague client<br/>request"]):::human
+        B["Interview and research<br/>asks only what it<br/>cannot deduce"]:::ai
+        C["Specification, task plan,<br/>acceptance criteria,<br/>quota cap"]:::ai
+        D(["Human approval<br/>the approved plan<br/>is the permission"]):::human
+        E["Acceptance tests and<br/>task briefs written"]:::ai
+        F["Tests sealed<br/>sha256"]:::prog
+        A --> B --> C --> D -- "approved" --> E --> F
+        D -. "changes" .-> C
+    end
+
+    subgraph LOOP["TASK LOOP · run by a program, one task at a time"]
+        direction TB
+        G["Pick the builder model<br/>difficulty · attempt number · live quota"]:::prog
+        I["Build"]:::ai
+        J["Run the sealed tests in a sandbox"]:::prog
+        K["Review<br/>spec + tests + real diff"]:::ai
+        L["Arbiter<br/>decides by defect class"]:::prog
+        N(["Human decides<br/>security, personal data or cost,<br/>or the 6-attempt cap"]):::human
+        M["Close the task<br/>table row · commit"]:::prog
+        G --> I --> J
+        J -- "fail · up to 6 attempts,<br/>stronger model after 3" --> G
+        J -- "pass" --> K
+        K -- "accepted" --> M
+        K -- "defects" --> G
+        K -- "defects twice,<br/>or attempt 6" --> L
+        L -- "important: retry" --> G
+        L -- "only minor, tests green:<br/>accept with known limits" --> M
+        L -- "not the program's call" --> N
+        N --> G
+        M -- "next task" --> G
+    end
+
+    subgraph POST["AFTER THE LAST TASK"]
+        direction LR
+        O["Delivery<br/>docs check · instructions<br/>known limits listed"]:::prog
+        Q["Final review<br/>lessons proposed"]:::ai
+        R["Rule lists updated<br/>by a program, after an<br/>independent review"]:::prog
+        P(["Human tests<br/>the beta"]):::human
+        O --> Q --> R --> P
+    end
+
+    PRE --> LOOP
+    LOOP -- "all tasks closed" --> POST
+
+    classDef ai fill:#38bdf8,stroke:#0284c7,color:#0f172a,stroke-width:1px
+    classDef prog fill:#334155,stroke:#94a3b8,color:#f8fafc,stroke-width:1px
+    classDef human fill:#fbbf24,stroke:#b45309,color:#0f172a,stroke-width:1px

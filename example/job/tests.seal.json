@@ -1,0 +1,12 @@
+{
+  "job": "ENC-20260101-01",
+  "sealed": "2026-01-01T10:42:07+01:00",
+  "resealed": false,
+  "tests_json_sha256": "201c3198ddfe80d337cd1312793a2415d4ce178d3c047b2a8b3f6200b7839e48",
+  "files": {
+    "acceptance_tests/pa_01_counting.py": "90c15071882213cf10c2d1f2e461048b706c4f937bfc7044dce696533fc80aad",
+    "acceptance_tests/pa_02_limit.py": "4f85fa73c7bf511bb678cd0105bc9363c827f72fb7c0fbd569d7919b86cf14c9",
+    "acceptance_tests/pa_03_errors.py": "147fe2b424d601d3aa8c914ae456d6c0799cf10f22796044253334d4b2ed9514",
+    "acceptance_tests/pa_common.py": "6a3a84d3e06910e276da7d6496c53975f42e40d1bc92fdc35345b25c475fd7b9"
+  }
+}

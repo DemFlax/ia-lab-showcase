@@ -1,0 +1,42 @@
+flowchart LR
+    H(["HUMAN<br/>brings the request<br/>approves the spec once<br/>tests the beta"]):::human
+
+    subgraph ORCH["ORCHESTRATOR · Claude Code<br/>Claude Opus 5.5, high effort · Anthropic"]
+        direction TB
+        O1["Main session<br/>interview and decisions<br/>with the human"]:::ai
+        O2["6 phase subagents,<br/>a fresh context each<br/>research · specification<br/>task judge · delivery<br/>code recon · UI study"]:::ai
+        O1 --> O2
+    end
+
+    subgraph CTRL["CONTROL PLANE<br/>Python and Bash programs · no model involved"]
+        direction TB
+        P1["1 · Seal<br/>sha256 of every acceptance test"]:::prog
+        P2["2 · Task loop and model router<br/>state machine over an append-only attempt log"]:::prog
+        P3["3 · Test runner<br/>sealed tests, in a sandbox"]:::prog
+        P4["4 · Arbiter<br/>decides by defect class"]:::prog
+        P5["5 · Close, deliver, lessons<br/>only with green tests and an accepted review"]:::prog
+        G["Guardrails on every agent run<br/>sandbox · write-blocking hooks · pinned CLI versions<br/>per-job quota cap · secret scan · Telegram alerts"]:::prog
+        P1 --> P2 --> P3 --> P4 --> P5
+        P5 ~~~ G
+    end
+
+    subgraph BUILD["BUILDER · Codex CLI · OpenAI"]
+        direction TB
+        B1["GPT-6 Luna · simple tasks"]:::ai
+        B2["GPT-6 Sol · normal and hard tasks"]:::ai
+        B3["Out of quota: Claude Sonnet 5,<br/>then Gemini 3.8 Flash"]:::ai
+        B1 ~~~ B2 ~~~ B3
+    end
+
+    subgraph REV["REVIEWER · Claude Code · Anthropic"]
+        R1["Claude Opus 5.5, medium effort<br/>reads the spec, the tests and the real git diff,<br/>never the builder's summary"]:::ai
+    end
+
+    H --> ORCH
+    ORCH -- "spec, plan,<br/>acceptance tests,<br/>task briefs" --> CTRL
+    CTRL <-- "brief and model out,<br/>code back" --> BUILD
+    CTRL <-- "spec, tests and diff out,<br/>verdict and classified defects back" --> REV
+
+    classDef ai fill:#38bdf8,stroke:#0284c7,color:#0f172a,stroke-width:1px
+    classDef prog fill:#334155,stroke:#94a3b8,color:#f8fafc,stroke-width:1px
+    classDef human fill:#fbbf24,stroke:#b45309,color:#0f172a,stroke-width:1px

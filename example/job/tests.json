@@ -1,0 +1,26 @@
+{
+  "job": "ENC-20260101-01",
+  "tests": [
+    {
+      "id": "PA-01",
+      "description": "Counting rules: blanks, hyphens, symbols, numbers, accents, empty file.",
+      "command": "python3 acceptance_tests/pa_01_counting.py",
+      "timeout_s": 60,
+      "files": ["acceptance_tests/pa_01_counting.py", "acceptance_tests/pa_common.py"]
+    },
+    {
+      "id": "PA-02",
+      "description": "The --limit option: under, exactly at and over the limit; wrong values.",
+      "command": "python3 acceptance_tests/pa_02_limit.py",
+      "timeout_s": 60,
+      "files": ["acceptance_tests/pa_02_limit.py", "acceptance_tests/pa_common.py"]
+    },
+    {
+      "id": "PA-03",
+      "description": "Unreadable input and wrong arguments: one error line, exit code 2, no traceback.",
+      "command": "python3 acceptance_tests/pa_03_errors.py",
+      "timeout_s": 60,
+      "files": ["acceptance_tests/pa_03_errors.py", "acceptance_tests/pa_common.py"]
+    }
+  ]
+}

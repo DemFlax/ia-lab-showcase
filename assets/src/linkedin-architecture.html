@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IA_LAB architecture</title>
+<link rel="stylesheet" href="linkedin.css">
+<style>
+  .cols { display: grid; grid-template-columns: 292px 34px 1fr 34px 330px; margin-top: 24px; height: 408px; }
+  .col { border: 1.5px solid #475569; border-radius: 16px; padding: 12px 14px; display: flex;
+    flex-direction: column; gap: 9px; background: #111c33; }
+  .col h2 { font-size: 17px; font-weight: 700; letter-spacing: 1.2px; color: #e2e8f0; }
+  .col h2 small { display: block; font-size: 16px; font-weight: 500; letter-spacing: 0; color: #94a3b8; margin-top: 3px; }
+  .col .box { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .right { display: flex; flex-direction: column; gap: 12px; }
+  .right .col { flex: 1; }
+  .mid .box { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding: 7px 14px; }
+  .mid .box em { font-style: normal; font-weight: 700; font-size: 22px; color: #38bdf8; width: 20px; }
+  .mid .box b { font-size: 20px; }
+  .mid .box span { font-size: 16px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<h1>One AI builds. Another reviews. A program decides.</h1>
+<div class="cols">
+  <div class="col">
+    <h2>ORCHESTRATOR<small>Claude Opus 5.5 · Claude Code</small></h2>
+    <div class="box ai"><b>Interviews the human</b><span>turns a vague request into a spec and a plan</span></div>
+    <div class="box ai"><b>6 phase subagents</b><span>research, specification, acceptance tests, delivery</span></div>
+  </div>
+  <div class="arrow">&rarr;</div>
+  <div class="col mid">
+    <h2>CONTROL PLANE<small>Python and Bash · no model involved</small></h2>
+    <div class="box prog"><em>1</em><div><b>Seals the tests</b><span>sha256, before any code exists</span></div></div>
+    <div class="box prog"><em>2</em><div><b>Runs the task loop</b><span>picks the model by difficulty and quota</span></div></div>
+    <div class="box prog"><em>3</em><div><b>Runs the sealed tests</b><span>in a sandbox</span></div></div>
+    <div class="box prog"><em>4</em><div><b>Arbitrates</b><span>by defect class, not by opinion</span></div></div>
+    <div class="box prog"><em>5</em><div><b>Closes the task</b><span>only with green tests and an accepted review</span></div></div>
+  </div>
+  <div class="arrow">&harr;</div>
+  <div class="right">
+    <div class="col">
+      <h2>BUILDER<small>OpenAI · Codex CLI</small></h2>
+      <div class="box ai"><b>GPT-6 Sol / Luna</b><span>fallback: Claude Sonnet 5, Gemini 3.8 Flash</span></div>
+    </div>
+    <div class="col">
+      <h2>REVIEWER<small>Anthropic · Claude Code</small></h2>
+      <div class="box ai"><b>Claude Opus 5.5</b><span>reads spec, tests and the real diff</span></div>
+    </div>
+  </div>
+</div>
+<div class="legend">
+  <span><i class="ai"></i>AI model</span>
+  <span><i class="prog"></i>Program, no AI</span>
+  <span class="brand">IA_LAB · Daniel Moreno</span>
+</div>
+</body>
+</html>

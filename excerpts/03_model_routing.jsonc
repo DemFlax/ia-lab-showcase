@@ -1,0 +1,70 @@
+// EXCERPT (real content of config/modelos.json in the private IA_LAB repository;
+// verification notes, test-only profiles and two fallback profiles are left out).
+//
+// What it shows: one file holds the whole model and effort allocation.
+// - luna / sol: the builder profiles (simple tasks / normal and hard tasks).
+// - revisor: the reviewer, a different provider from the builder.
+// - sonnet: first fallback builder, used when the main builder has no quota
+//   left (the second fallback, gemini, is one of the profiles left out).
+// - escalada: after 3 failed attempts a profile moves to the next one; the
+//   Claude fallback raises the effort (sonnet_alto), never the model.
+// - esfuerzos_prohibidos: effort levels no launcher will accept.
+// The launchers refuse to start an agent whose model or effort is not here.
+
+// --- config/modelos.json, lines 19-19 --------------------
+  "esfuerzos_prohibidos": ["xhigh", "max", "ultra", "ultracode", "persistent", "extra-high", "extra_high", "extra high"],
+
+// --- config/modelos.json, lines 38-56 --------------------
+  "perfiles": {
+    "luna": {
+      "rol": "constructor",
+      "herramienta": "codex",
+      "modelo": "gpt-6-luna",
+      "esfuerzos": ["low", "medium", "high"],
+      "esfuerzo_por_defecto": "medium",
+      "disponible": true,
+      "_para": "Tareas sencillas (§5)."
+    },
+    "sol": {
+      "rol": "constructor",
+      "herramienta": "codex",
+      "modelo": "gpt-6-sol",
+      "esfuerzos": ["low", "medium", "high"],
+      "esfuerzo_por_defecto": "medium",
+      "disponible": true,
+      "_para": "Tareas normales y dificiles, y la subida desde luna (§5)."
+    },
+
+// --- config/modelos.json, lines 68-76 --------------------
+    "revisor": {
+      "rol": "revisor",
+      "herramienta": "claude",
+      "modelo": "claude-opus-5-5",
+      "esfuerzos": ["low", "medium", "high"],
+      "esfuerzo_por_defecto": "medium",
+      "disponible": true,
+      "_para": "Revisor (§2): Opus 5.5 con esfuerzo medio."
+    },
+
+// --- config/modelos.json, lines 96-102 --------------------
+    "sonnet": {
+      "rol": "constructor",
+      "herramienta": "claude",
+      "modelo": "claude-sonnet-5",
+      "esfuerzos": ["medium"],
+      "esfuerzo_por_defecto": "medium",
+      "disponible": true,
+
+// --- config/modelos.json, lines 104-105 --------------------
+      "_para": "Reserva Claude (C8, D170; decision de Dan, 14/10/2026): constructor cuando Codex no tiene cuota y la semana de Claude va por debajo de freno_constructor_claude_pct (config/cuota.json). Intentos 1 a 3 con medium; la escalada (sonnet_alto) sube el esfuerzo, nunca el modelo: nunca Opus para construir, que compite con CEREBRO. Lo decide ia_lab.py siguiente y lo lanza scripts/construir.sh con scripts/lanzar_claude.sh constructor."
+    },
+
+// --- config/modelos.json, lines 118-125 --------------------
+  "escalada": {
+    "_regla": "A los 3 fallos con un perfil se sube al siguiente (§5 y §9). A los 6 intentos en total, la maquina para y avisa. La reserva Claude sube el esfuerzo, no el modelo (C8, D170).",
+    "luna": "sol",
+    "sol": null,
+    "gemini": null,
+    "sonnet": "sonnet_alto",
+    "sonnet_alto": null
+  },

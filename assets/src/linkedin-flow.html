@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IA_LAB job flow</title>
+<link rel="stylesheet" href="linkedin.css">
+<style>
+  .row { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr; margin-top: 24px; height: 146px; }
+  .row .box, .steps .box, .out .box { display: flex; flex-direction: column; justify-content: center; }
+  .box b { font-size: 23px; }
+  .box span { font-size: 17.5px; }
+  .down { height: 34px; text-align: center; color: #94a3b8; font-size: 26px; font-weight: 700; line-height: 34px; }
+  .out { display: grid; grid-template-columns: 1fr 26px 176px; }
+  .loop { border: 1.5px solid #475569; border-radius: 16px; background: #111c33; padding: 12px 14px 14px;
+    display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .loop h2 { font-size: 17px; font-weight: 700; letter-spacing: 1.2px; color: #e2e8f0; }
+  .loop h2 small { font-size: 16px; font-weight: 500; letter-spacing: 0; color: #94a3b8; margin-left: 10px; }
+  .steps { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr 24px 1fr; height: 142px; }
+  .arrow { font-size: 26px; }
+</style>
+</head>
+<body>
+<h1>From a vague request to a tested beta</h1>
+<div class="row">
+  <div class="box human"><b>Vague request</b><span>one paragraph from a client</span></div>
+  <div class="arrow">&rarr;</div>
+  <div class="box ai"><b>Interview</b><span>asks only what it cannot deduce</span></div>
+  <div class="arrow">&rarr;</div>
+  <div class="box ai"><b>Spec and plan</b><span>tasks, acceptance criteria, quota cap</span></div>
+  <div class="arrow">&rarr;</div>
+  <div class="box human"><b>Human approval</b><span>once; the plan is the permission</span></div>
+  <div class="arrow">&rarr;</div>
+  <div class="box prog"><b>Tests sealed</b><span>sha256, before any code</span></div>
+</div>
+<div class="down">&darr;</div>
+<div class="out">
+  <div class="loop">
+    <h2>TASK LOOP<small>run by a program · up to 6 attempts per task</small></h2>
+    <div class="steps">
+      <div class="box ai"><b>Build</b><span>model picked by difficulty and quota</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="box prog"><b>Sealed tests</b><span>in a sandbox, no model</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="box ai"><b>Review</b><span>another provider reads the real diff</span></div>
+      <div class="arrow">&rarr;</div>
+      <div class="box prog"><b>Arbiter</b><span>retry, accept or ask the human</span></div>
+    </div>
+  </div>
+  <div class="arrow">&rarr;</div>
+  <div class="box human"><b>Beta</b><span>delivered with its known limits listed</span></div>
+</div>
+<div class="legend">
+  <span><i class="human"></i>Human</span>
+  <span><i class="ai"></i>AI model</span>
+  <span><i class="prog"></i>Program, no AI</span>
+  <span class="brand">IA_LAB · Daniel Moreno</span>
+</div>
+</body>
+</html>
