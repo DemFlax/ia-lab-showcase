@@ -4,7 +4,7 @@
 
 [Versión en español](README.es.md) · [Metrics](metrics.md) · [Example job](example/) · [Code excerpts](excerpts/)
 
-Built and operated by Daniel Moreno. Between 2026-09-25 and 2026-12-03 it closed 200 tasks and made 54 deliveries across 17 projects. The system is private; this repository is its showcase.
+Built and operated by Daniel Moreno. Between 2026-09-25 and 2026-12-03 it closed 200 tasks and made 54 deliveries across 17 projects. The system is private; this repository is its showcase. It also prepared the public version of [Crewtrail](https://github.com/DemFlax/crewtrail) ([live demo](https://crewtrail-demo.web.app)), an operations platform for tour companies, and keeps extending it.
 
 ## The problem
 
@@ -170,7 +170,7 @@ After approval the system works alone and stops only for reasons on a closed lis
 | Builder runs: GPT-6 Sol / GPT-6 Luna / Claude Sonnet 5 / Gemini 3.8 Flash | 418 / 63 / 59 / 8 |
 | Arbitrations / settled by the program | 141 / 85 |
 | Orchestration code | 78,873 lines in 33 Python and Bash programs |
-| Self-check, no AI, run before every commit to the system | 1,247 assertions |
+| Self-check, no AI, run before every commit to the system | 500+ checks (1,247 check calls in the code) |
 
 Every figure is an aggregate computed by [`scripts/metricas.py`](scripts/metricas.py) from the private tracking tables, whose rows are written by programs. Full breakdown: [`metrics.md`](metrics.md). The first-pass approval rate is deliberately not published.
 

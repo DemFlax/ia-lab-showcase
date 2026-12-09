@@ -4,7 +4,7 @@
 
 [English version](README.md) · [Cifras](metrics.md) · [Encargo de ejemplo](example/) · [Extractos de código](excerpts/)
 
-Construido y operado por Daniel Moreno. Entre el 25/09/2026 y el 03/12/2026 cerró 200 tareas e hizo 54 entregas en 17 proyectos. El sistema es privado; este repositorio es su escaparate.
+Construido y operado por Daniel Moreno. Entre el 25/09/2026 y el 03/12/2026 cerró 200 tareas e hizo 54 entregas en 17 proyectos. El sistema es privado; este repositorio es su escaparate. También preparó la versión pública de [Crewtrail](https://github.com/DemFlax/crewtrail) ([demo](https://crewtrail-demo.web.app)), una plataforma de operaciones para empresas de tours, y la sigue ampliando.
 
 ## El problema
 
@@ -170,7 +170,7 @@ Tras la aprobación, el sistema trabaja solo y únicamente para por motivos de u
 | Ejecuciones del constructor: GPT-6 Sol / GPT-6 Luna / Claude Sonnet 5 / Gemini 3.8 Flash | 418 / 63 / 59 / 8 |
 | Arbitrajes / resueltos por el programa | 141 / 85 |
 | Código de orquestación | 78.873 líneas en 33 programas Python y Bash |
-| Autocomprobación sin IA, antes de cada commit del sistema | 1.247 comprobaciones |
+| Autocomprobación sin IA, antes de cada commit del sistema | más de 500 comprobaciones (1.247 llamadas de comprobación en el código) |
 
 Todas las cifras son agregados que calcula [`scripts/metricas.py`](scripts/metricas.py) a partir de las tablas privadas de seguimiento, cuyas filas escriben programas. Desglose completo: [`metrics.md`](metrics.md) (en inglés). El porcentaje de tareas aprobadas a la primera no se publica, a propósito.
 
